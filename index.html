@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple BBS | モダン掲示板</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="logo.png" alt="BBS Logo" class="logo">
+            <h1>Simple BBS</h1>
+        </header>
+
+        <main>
+            <section class="form-card">
+                <form id="postForm">
+                    <div class="input-group">
+                        <label for="userName">お名前</label>
+                        <input type="text" id="userName" placeholder="ネコ" required maxlength="20">
+                    </div>
+                    <div class="input-group">
+                        <label for="postContent">メッセージ</label>
+                        <textarea id="postContent" rows="4" placeholder="にゃー" required maxlength="500"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <span>投稿する</span>
+                    </button>
+                </form>
+            </section>
+
+            <section id="postsContainer" class="post-list">
+                <!-- 投稿がここに動的に追加されます -->
+                <div id="loadingMessage" style="text-align: center; color: var(--text-secondary);">読み込み中...</div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 編集用モーダル -->
+    <div id="editModal" class="modal-overlay">
+        <div class="modal-content">
+            <h3>投稿を編集</h3>
+            <div class="input-group" style="margin-top: 1rem;">
+                <label for="editContent">メッセージ</label>
+                <textarea id="editContent" rows="4" required></textarea>
+            </div>
+            <div class="modal-actions">
+                <button type="button" id="cancelEdit" class="btn" style="background: rgba(255,255,255,0.05); color: white;">キャンセル</button>
+                <button type="button" id="saveEdit" class="btn btn-primary">保存する</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
